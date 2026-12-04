@@ -2,326 +2,232 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CS50 Mental Arifmetika</title>
     <script src="https://telegram.org"></script>
     <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --hint-color: #94a3b8;
-            --accent: #3b82f6;
-            --accent-text: #ffffff;
-            --success: #10b981;
-            --danger: #ef4444;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
-            padding: 16px;
+            min-height: 95vh;
         }
-
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--card-bg);
+            background: #1e293b;
             padding: 12px 16px;
-            border-radius: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        }
-
-        .badge {
-            background: rgba(59, 130, 246, 0.2);
-            color: #60a5fa;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .stats {
-            display: flex;
-            gap: 14px;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            background: var(--card-bg);
-            padding: 6px;
             border-radius: 14px;
             margin-bottom: 14px;
         }
-
-        .tab {
-            padding: 10px;
-            border: none;
-            border-radius: 10px;
-            background: transparent;
-            color: var(--hint-color);
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
+        .badge {
+            background: #1d4ed8;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
         }
-
-        .tab.active {
-            background: var(--accent);
-            color: var(--accent-text);
-        }
-
-        .levels {
+        .tabs, .levels {
             display: flex;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-
-        .lvl-btn {
+        .tab, .lvl-btn {
             flex: 1;
-            padding: 9px;
-            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px;
+            border: 1px solid #334155;
             border-radius: 10px;
-            background: var(--card-bg);
-            color: var(--hint-color);
-            font-size: 13px;
-            font-weight: 600;
+            background: #1e293b;
+            color: #94a3b8;
+            font-weight: bold;
             cursor: pointer;
         }
-
-        .lvl-btn.active {
-            border-color: var(--accent);
-            color: var(--text-color);
-            background: rgba(59, 130, 246, 0.2);
+        .active {
+            background: #3b82f6 !important;
+            color: #ffffff !important;
+            border-color: #3b82f6 !important;
         }
-
         .arena {
             flex: 1;
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 24px;
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
         }
-
-        #status-text {
-            color: var(--hint-color);
-            font-size: 15px;
-            margin-bottom: 10px;
-            min-height: 22px;
-        }
-
         #display {
-            font-size: 68px;
-            font-weight: 800;
-            height: 110px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 15px 0;
-            letter-spacing: 2px;
+            font-size: 64px;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 80px;
         }
-
-        .binary-font {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 44px !important;
-            color: #34d399;
-        }
-
-        .input-group {
-            width: 100%;
-            max-width: 280px;
-            margin-top: 10px;
-        }
-
-        input {
-            width: 100%;
-            padding: 14px;
-            font-size: 24px;
-            font-weight: 700;
-            border-radius: 14px;
-            border: 2px solid rgba(255,255,255,0.15);
-            background: var(--bg-color);
-            color: var(--text-color);
-            text-align: center;
-            margin-bottom: 12px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: var(--accent);
-        }
-
         .main-btn {
             width: 100%;
-            max-width: 280px;
-            padding: 16px;
-            font-size: 17px;
-            font-weight: 700;
+            max-width: 260px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
             border: none;
-            border-radius: 14px;
-            background: var(--accent);
-            color: var(--accent-text);
+            border-radius: 12px;
+            background: #3b82f6;
+            color: white;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
         }
-
-        .main-btn:active {
-            transform: scale(0.97);
+        input {
+            width: 100%;
+            max-width: 260px;
+            padding: 12px;
+            font-size: 22px;
+            text-align: center;
+            border-radius: 10px;
+            border: 2px solid #3b82f6;
+            background: #0f172a;
+            color: white;
+            margin-bottom: 12px;
+            box-sizing: border-box;
         }
-
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
     <div class="header">
         <span class="badge">CS50 BRAIN</span>
-        <div class="stats">
-            <span>🏆 <span id="score">0</span></span>
-            <span>🔥 <span id="streak">0</span></span>
-        </div>
+        <div>🏆 <span id="score">0</span> &nbsp; 🔥 <span id="streak">0</span></div>
     </div>
 
     <div class="tabs">
-        <button type="button" class="tab active" id="tab-mental">🧠 Mental Hisob</button>
-        <button type="button" class="tab" id="tab-binary">💻 CS50 Binary</button>
+        <button type="button" id="m-btn" class="tab active" onclick="changeMode('mental')">🧠 Mental</button>
+        <button type="button" id="b-btn" class="tab" onclick="changeMode('binary')">💻 Binary</button>
     </div>
 
     <div class="levels">
-        <button type="button" class="lvl-btn active" data-lvl="easy">Oson</button>
-        <button type="button" class="lvl-btn" data-lvl="medium">O'rta</button>
-        <button type="button" class="lvl-btn" data-lvl="hard">Qiyin</button>
+        <button type="button" id="l-easy" class="lvl-btn active" onclick="changeLvl('easy')">Oson</button>
+        <button type="button" id="l-med" class="lvl-btn" onclick="changeLvl('med')">O'rta</button>
+        <button type="button" id="l-hard" class="lvl-btn" onclick="changeLvl('hard')">Qiyin</button>
     </div>
 
     <div class="arena">
-        <div id="status-text">Tayyormisiz? Boshlash tugmasini bosing</div>
+        <p id="status" style="color: #94a3b8;">Tayyormisiz? Boshlash tugmasini bosing</p>
         <div id="display">🚀</div>
 
-        <div id="answer-box" class="input-group hidden">
-            <input type="number" id="answer-input" inputmode="numeric" placeholder="?">
-            <button type="button" class="main-btn" id="check-btn">Tekshirish ✓</button>
+        <div id="ans-area" class="hidden" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <input type="number" id="inp" placeholder="Javob...">
+            <button type="button" class="main-btn" onclick="verify()">Tekshirish ✓</button>
         </div>
 
-        <button type="button" class="main-btn" id="start-btn">Boshlash</button>
+        <button type="button" id="go-btn" class="main-btn" onclick="play()">Boshlash</button>
     </div>
 
     <script>
-        if (window.Telegram && window.Telegram.WebApp) {
-            window.Telegram.WebApp.expand();
-            window.Telegram.WebApp.ready();
+        try { window.Telegram.WebApp.expand(); } catch(e) {}
+
+        var mode = 'mental';
+        var lvl = 'easy';
+        var ans = 0;
+        var score = 0;
+        var streak = 0;
+
+        function changeMode(m) {
+            mode = m;
+            document.getElementById('m-btn').className = m === 'mental' ? 'tab active' : 'tab';
+            document.getElementById('b-btn').className = m === 'binary' ? 'tab active' : 'tab';
+            resetUI();
         }
 
-        let mode = 'mental';
-        let level = 'easy';
-        let correctAnswer = 0;
-        let score = 0;
-        let streak = 0;
-
-        const tabMental = document.getElementById('tab-mental');
-        const tabBinary = document.getElementById('tab-binary');
-        const lvlBtns = document.querySelectorAll('.lvl-btn');
-        const startBtn = document.getElementById('start-btn');
-        const checkBtn = document.getElementById('check-btn');
-        const answerInput = document.getElementById('answer-input');
-        const display = document.getElementById('display');
-        const statusText = document.getElementById('status-text');
-        const answerBox = document.getElementById('answer-box');
-
-        tabMental.addEventListener('click', function() {
-            mode = 'mental';
-            tabMental.classList.add('active');
-            tabBinary.classList.remove('active');
-            resetArena();
-        });
-
-        tabBinary.addEventListener('click', function() {
-            mode = 'binary';
-            tabBinary.classList.add('active');
-            tabMental.classList.remove('active');
-            resetArena();
-        });
-
-        lvlBtns.forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                lvlBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                level = btn.getAttribute('data-lvl');
-                resetArena();
-            });
-        });
-
-        function resetArena() {
-            answerBox.classList.add('hidden');
-            startBtn.classList.remove('hidden');
-            startBtn.innerText = "Boshlash";
-            display.classList.remove('binary-font');
-            display.style.color = 'var(--text-color)';
-            display.innerText = mode === 'mental' ? '🧠' : '0101';
-            statusText.innerText = mode === 'mental' 
-                ? "Ekranda chiqqan sonlarni qo'shing" 
-                : "Ikkilik (Binary) sonni o'nlikka o'tkazing";
+        function changeLvl(l) {
+            lvl = l;
+            document.getElementById('l-easy').className = l === 'easy' ? 'lvl-btn active' : 'lvl-btn';
+            document.getElementById('l-med').className = l === 'med' ? 'lvl-btn active' : 'lvl-btn';
+            document.getElementById('l-hard').className = l === 'hard' ? 'lvl-btn active' : 'lvl-btn';
+            resetUI();
         }
 
-        startBtn.addEventListener('click', function() {
-            startBtn.classList.add('hidden');
-            answerBox.classList.add('hidden');
-            display.style.color = 'var(--text-color)';
+        function resetUI() {
+            document.getElementById('ans-area').classList.add('hidden');
+            document.getElementById('go-btn').classList.remove('hidden');
+            document.getElementById('go-btn').innerText = "Boshlash";
+            document.getElementById('display').innerText = mode === 'mental' ? '🧠' : '0101';
+            document.getElementById('status').innerText = mode === 'mental' ? "Sonlarni qo'shing" : "Ikkilik sonni o'nlikka o'tkazing";
+        }
 
-            if (mode === 'mental') {
-                runMentalGame();
-            } else {
-                runBinaryGame();
-            }
-        });
+        function play() {
+            document.getElementById('go-btn').classList.add('hidden');
+            document.getElementById('ans-area').classList.add('hidden');
 
-        function runMentalGame() {
-            display.classList.remove('binary-font');
-            statusText.innerText = "Diqqat bilan kuzating...";
-
-            let count = level === 'easy' ? 4 : (level === 'medium' ? 6 : 8);
-            let maxNum = level === 'easy' ? 9 : (level === 'medium' ? 25 : 99);
-            let speed = level === 'easy' ? 900 : (level === 'medium' ? 750 : 600);
-
-            let nums = [];
-            correctAnswer = 0;
-
-            for (let i = 0; i < count; i++) {
-                let n = Math.floor(Math.random() * maxNum) + 1;
-                if (level !== 'easy' && i > 0 && Math.random() > 0.6 && correctAnswer > n) {
-                    nums.push("-" + n);
-                    correctAnswer -= n;
-                } else {
-                    nums.push(String(n));
-                    correctAnswer += n;
-                }
+            if (mode === 'binary') {
+                var max = lvl === 'easy' ? 15 : (lvl === 'med' ? 63 : 255);
+                ans = Math.floor(Math.random() * max) + 1;
+                document.getElementById('status').innerText = "Bu qaysi son?";
+                document.getElementById('display').innerText = ans.toString(2);
+                document.getElementById('ans-area').classList.remove('hidden');
+                document.getElementById('inp').value = "";
+                document.getElementById('inp').focus();
+                return;
             }
 
-            let idx = 0;
-            const timer = setInterval(function() {
-                if (idx < nums.length) {
-                    display.innerText = "";
+            document.getElementById('status').innerText = "Eslab qoling...";
+            var count = lvl === 'easy' ? 4 : (lvl === 'med' ? 6 : 8);
+            var maxN = lvl === 'easy' ? 9 : (lvl === 'med' ? 25 : 99);
+            var speed = lvl === 'easy' ? 900 : (lvl === 'med' ? 750 : 600);
+
+            var list = [];
+            ans = 0;
+            for (var i = 0; i < count; i++) {
+                var n = Math.floor(Math.random() * maxN) + 1;
+                list.push(n);
+                ans += n;
+            }
+
+            var step = 0;
+            var t = setInterval(function() {
+                if (step < list.length) {
+                    document.getElementById('display').innerText = "";
                     setTimeout(function() {
-        
+                        document.getElementById('display').innerText = list[step];
+                        step++;
+                    }, 100);
+                } else {
+                    clearInterval(t);
+                    document.getElementById('display').innerText = "?";
+                    document.getElementById('status').innerText = "Yig'indini yozing:";
+                    document.getElementById('ans-area').classList.remove('hidden');
+                    document.getElementById('inp').value = "";
+                    document.getElementById('inp').focus();
+                }
+            }, speed);
+        }
+
+        function verify() {
+            var val = parseInt(document.getElementById('inp').value);
+            if (isNaN(val)) return;
+
+            if (val === ans) {
+                score += 10;
+                streak++;
+                document.getElementById('display').innerText = "🎉";
+                document.getElementById('status').innerText = "To'g'ri! Javob: " + ans;
+            } else {
+                streak = 0;
+                document.getElementById('display').innerText = "❌";
+                document.getElementById('status').innerText = "Xato! Javob: " + ans;
+            }
+
+            document.getElementById('score').innerText = score;
+            document.getElementById('streak').innerText = streak;
+            document.getElementById('ans-area').classList.add('hidden');
+            document.getElementById('go-btn').innerText = "Keyingi ➡️";
+            document.getElementById('go-btn').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
