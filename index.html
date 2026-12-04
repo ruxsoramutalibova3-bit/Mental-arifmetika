@@ -7,12 +7,12 @@
     <script src="https://telegram.org"></script>
     <style>
         :root {
-            --bg-color: var(--tg-theme-bg-color, #0f172a);
-            --card-bg: var(--tg-theme-secondary-bg-color, #1e293b);
-            --text-color: var(--tg-theme-text-color, #f8fafc);
-            --hint-color: var(--tg-theme-hint-color, #94a3b8);
-            --accent: var(--tg-theme-button-color, #3b82f6);
-            --accent-text: var(--tg-theme-button-text-color, #ffffff);
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --hint-color: #94a3b8;
+            --accent: #3b82f6;
+            --accent-text: #ffffff;
             --success: #10b981;
             --danger: #ef4444;
         }
@@ -34,7 +34,6 @@
             padding: 16px;
         }
 
-        /* Yuqori panel */
         .header {
             display: flex;
             justify-content: space-between;
@@ -43,27 +42,25 @@
             padding: 12px 16px;
             border-radius: 16px;
             margin-bottom: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
         .badge {
-            background: rgba(59, 130, 246, 0.15);
+            background: rgba(59, 130, 246, 0.2);
             color: #60a5fa;
-            padding: 4px 10px;
+            padding: 5px 10px;
             border-radius: 8px;
             font-size: 13px;
             font-weight: 700;
-            letter-spacing: 0.5px;
         }
 
         .stats {
             display: flex;
-            gap: 12px;
-            font-size: 14px;
-            font-weight: 600;
+            gap: 14px;
+            font-size: 15px;
+            font-weight: 700;
         }
 
-        /* Rejim tanlash */
         .tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -71,7 +68,7 @@
             background: var(--card-bg);
             padding: 6px;
             border-radius: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .tab {
@@ -83,16 +80,13 @@
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
 
         .tab.active {
             background: var(--accent);
             color: var(--accent-text);
-            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
         }
 
-        /* Darajalar */
         .levels {
             display: flex;
             gap: 8px;
@@ -101,7 +95,7 @@
 
         .lvl-btn {
             flex: 1;
-            padding: 8px;
+            padding: 9px;
             border: 1px solid rgba(255,255,255,0.1);
             border-radius: 10px;
             background: var(--card-bg);
@@ -114,10 +108,9 @@
         .lvl-btn.active {
             border-color: var(--accent);
             color: var(--text-color);
-            background: rgba(59, 130, 246, 0.15);
+            background: rgba(59, 130, 246, 0.2);
         }
 
-        /* Asosiy o'yin oynasi */
         .arena {
             flex: 1;
             background: var(--card-bg);
@@ -128,8 +121,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
         }
 
         #status-text {
@@ -148,20 +140,14 @@
             justify-content: center;
             margin: 15px 0;
             letter-spacing: 2px;
-            transition: transform 0.15s ease;
-        }
-
-        .pop {
-            transform: scale(1.12);
         }
 
         .binary-font {
             font-family: 'Courier New', Courier, monospace;
-            font-size: 46px !important;
+            font-size: 44px !important;
             color: #34d399;
         }
 
-        /* Kiritish maydoni */
         .input-group {
             width: 100%;
             max-width: 280px;
@@ -174,7 +160,7 @@
             font-size: 24px;
             font-weight: 700;
             border-radius: 14px;
-            border: 2px solid rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.15);
             background: var(--bg-color);
             color: var(--text-color);
             text-align: center;
@@ -198,7 +184,6 @@
             color: var(--accent-text);
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
-            transition: transform 0.1s;
         }
 
         .main-btn:active {
@@ -221,14 +206,14 @@
     </div>
 
     <div class="tabs">
-        <button class="tab active" onclick="setMode('mental', this)">🧠 Mental Hisob</button>
-        <button class="tab" onclick="setMode('binary', this)">💻 CS50 Binary</button>
+        <button type="button" class="tab active" id="tab-mental">🧠 Mental Hisob</button>
+        <button type="button" class="tab" id="tab-binary">💻 CS50 Binary</button>
     </div>
 
-    <div class="levels" id="level-selector">
-        <button class="lvl-btn active" onclick="setLevel('easy', this)">Oson</button>
-        <button class="lvl-btn" onclick="setLevel('medium', this)">O'rta</button>
-        <button class="lvl-btn" onclick="setLevel('hard', this)">Qiyin</button>
+    <div class="levels">
+        <button type="button" class="lvl-btn active" data-lvl="easy">Oson</button>
+        <button type="button" class="lvl-btn" data-lvl="medium">O'rta</button>
+        <button type="button" class="lvl-btn" data-lvl="hard">Qiyin</button>
     </div>
 
     <div class="arena">
@@ -237,77 +222,84 @@
 
         <div id="answer-box" class="input-group hidden">
             <input type="number" id="answer-input" inputmode="numeric" placeholder="?">
-            <button class="main-btn" onclick="checkAnswer()">Tekshirish ✓</button>
+            <button type="button" class="main-btn" id="check-btn">Tekshirish ✓</button>
         </div>
 
-        <button id="start-btn" class="main-btn" onclick="startGame()">Boshlash</button>
+        <button type="button" class="main-btn" id="start-btn">Boshlash</button>
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.ready();
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.expand();
+            window.Telegram.WebApp.ready();
+        }
 
-        let mode = 'mental'; // 'mental' yoki 'binary'
-        let level = 'easy';  // 'easy', 'medium', 'hard'
+        let mode = 'mental';
+        let level = 'easy';
         let correctAnswer = 0;
         let score = 0;
         let streak = 0;
 
-        function haptic(type) {
-            if (tg.HapticFeedback) {
-                if (type === 'light') tg.HapticFeedback.impactOccurred('light');
-                if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
-                if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
-            }
-        }
+        const tabMental = document.getElementById('tab-mental');
+        const tabBinary = document.getElementById('tab-binary');
+        const lvlBtns = document.querySelectorAll('.lvl-btn');
+        const startBtn = document.getElementById('start-btn');
+        const checkBtn = document.getElementById('check-btn');
+        const answerInput = document.getElementById('answer-input');
+        const display = document.getElementById('display');
+        const statusText = document.getElementById('status-text');
+        const answerBox = document.getElementById('answer-box');
 
-        function setMode(newMode, el) {
-            haptic('light');
-            mode = newMode;
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
+        tabMental.addEventListener('click', function() {
+            mode = 'mental';
+            tabMental.classList.add('active');
+            tabBinary.classList.remove('active');
             resetArena();
-        }
+        });
 
-        function setLevel(newLevel, el) {
-            haptic('light');
-            level = newLevel;
-            document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
+        tabBinary.addEventListener('click', function() {
+            mode = 'binary';
+            tabBinary.classList.add('active');
+            tabMental.classList.remove('active');
             resetArena();
-        }
+        });
+
+        lvlBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                lvlBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                level = btn.getAttribute('data-lvl');
+                resetArena();
+            });
+        });
 
         function resetArena() {
-            document.getElementById('answer-box').classList.add('hidden');
-            document.getElementById('start-btn').classList.remove('hidden');
-            document.getElementById('start-btn').innerText = "Boshlash";
-            const disp = document.getElementById('display');
-            disp.classList.remove('binary-font');
-            disp.style.color = 'var(--text-color)';
-            disp.innerText = mode === 'mental' ? '🧠' : '0101';
-            document.getElementById('status-text').innerText = mode === 'mental' 
+            answerBox.classList.add('hidden');
+            startBtn.classList.remove('hidden');
+            startBtn.innerText = "Boshlash";
+            display.classList.remove('binary-font');
+            display.style.color = 'var(--text-color)';
+            display.innerText = mode === 'mental' ? '🧠' : '0101';
+            statusText.innerText = mode === 'mental' 
                 ? "Ekranda chiqqan sonlarni qo'shing" 
                 : "Ikkilik (Binary) sonni o'nlikka o'tkazing";
         }
 
-        function startGame() {
-            haptic('light');
-            document.getElementById('start-btn').classList.add('hidden');
-            document.getElementById('answer-box').classList.add('hidden');
-            const disp = document.getElementById('display');
-            disp.style.color = 'var(--text-color)';
+        startBtn.addEventListener('click', function() {
+            startBtn.classList.add('hidden');
+            answerBox.classList.add('hidden');
+            display.style.color = 'var(--text-color)';
 
             if (mode === 'mental') {
-                runMentalGame(disp);
+                runMentalGame();
             } else {
-                runBinaryGame(disp);
+                runBinaryGame();
             }
-        }
+        });
 
-        function runMentalGame(disp) {
-            disp.classList.remove('binary-font');
-            document.getElementById('status-text').innerText = "Diqqat bilan kuzating...";
+        function runMentalGame() {
+            display.classList.remove('binary-font');
+            statusText.innerText = "Diqqat bilan kuzating...";
 
             let count = level === 'easy' ? 4 : (level === 'medium' ? 6 : 8);
             let maxNum = level === 'easy' ? 9 : (level === 'medium' ? 25 : 99);
@@ -317,3 +309,19 @@
             correctAnswer = 0;
 
             for (let i = 0; i < count; i++) {
+                let n = Math.floor(Math.random() * maxNum) + 1;
+                if (level !== 'easy' && i > 0 && Math.random() > 0.6 && correctAnswer > n) {
+                    nums.push("-" + n);
+                    correctAnswer -= n;
+                } else {
+                    nums.push(String(n));
+                    correctAnswer += n;
+                }
+            }
+
+            let idx = 0;
+            const timer = setInterval(function() {
+                if (idx < nums.length) {
+                    display.innerText = "";
+                    setTimeout(function() {
+        
